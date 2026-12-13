@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300..900;1,300..900&family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  /* Deep Pure Black & Obsidian Neutrals */
+  --color-emerald-950: #040406;
+  --color-emerald-900: #0B0A0C;
+  --color-emerald-800: #141216;
+  --color-emerald-700: #221D20;
+  --color-emerald-600: #362E32;
+  --color-emerald-500: #574D50;
+  --color-emerald-100: #F5EFEA;
+  --color-emerald-50: #FAF6F2;
+
+  /* Luminous Sunset Orange & Ember Glow Accents on Black Glass */
+  --color-gold-50: #FFF7ED;
+  --color-gold-100: #FFEDD5;
+  --color-gold-200: #FDBA74;
+  --color-gold-300: #FB923C;
+  --color-gold-400: #F97316;
+  --color-gold-500: #EA580C;
+  --color-gold-600: #C2410C;
+  --color-gold-700: #9A3412;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #030305;
+  background-image:
+    radial-gradient(950px 540px at 15% 8%, rgba(249, 115, 22, 0.14), transparent 62%),
+    radial-gradient(880px 520px at 86% 22%, rgba(251, 146, 60, 0.11), transparent 60%),
+    radial-gradient(1050px 640px at 50% 56%, rgba(234, 88, 12, 0.08), transparent 68%),
+    radial-gradient(920px 580px at 18% 88%, rgba(249, 115, 22, 0.12), transparent 65%),
+    linear-gradient(145deg, #020203 0%, #090607 38%, #040406 72%, #0B0706 100%);
+  background-attachment: fixed;
+  color: #F3EFEA;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Specular Black Glass with Warm Orange Edge Glow */
+.glass-sheen-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 165, 95, 0.07) 0%,
+    rgba(255, 255, 255, 0.03) 38%,
+    rgba(6, 5, 7, 0.82) 100%
+  );
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(251, 146, 60, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 186, 116, 0.24),
+    inset 0 -1px 0 rgba(249, 115, 22, 0.08),
+    0 0 44px -12px rgba(249, 115, 22, 0.22),
+    0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.glass-sheen-card {
+  background: linear-gradient(
+    155deg,
+    rgba(251, 146, 60, 0.06) 0%,
+    rgba(255, 255, 255, 0.022) 48%,
+    rgba(5, 5, 7, 0.76) 100%
+  );
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(251, 146, 60, 0.17);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 186, 116, 0.18),
+    0 0 28px -10px rgba(249, 115, 22, 0.16),
+    0 16px 40px rgba(0, 0, 0, 0.6);
+}
+
+.glass-sheen-card:hover {
+  border-color: rgba(251, 146, 60, 0.42);
+  background: linear-gradient(
+    155deg,
+    rgba(249, 115, 22, 0.11) 0%,
+    rgba(255, 255, 255, 0.035) 50%,
+    rgba(8, 6, 7, 0.82) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(253, 186, 116, 0.32),
+    0 0 38px -6px rgba(249, 115, 22, 0.28),
+    0 20px 48px rgba(0, 0, 0, 0.68);
+}
+
+.glass-sheen-bar {
+  background: linear-gradient(
+    180deg,
+    rgba(12, 8, 7, 0.86) 0%,
+    rgba(4, 4, 6, 0.92) 100%
+  );
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-bottom: 1px solid rgba(251, 146, 60, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 186, 116, 0.12),
+    0 8px 34px -8px rgba(249, 115, 22, 0.2),
+    0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+/* Warm diagonal orange glass refraction sweep */
+.sheen-backdrop {
+  position: relative;
+}
+
+.sheen-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    125deg,
+    transparent 0%,
+    rgba(249, 115, 22, 0.035) 32%,
+    rgba(251, 146, 60, 0.065) 48%,
+    rgba(249, 115, 22, 0.025) 64%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Custom black & ember scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040406;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C1E16;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #EA580C;
+}
